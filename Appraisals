@@ -17,6 +17,7 @@ end
 
 appraise 'am-8.0' do
   gem 'activemodel', '~> 8.0.0'
+  gem 'json', '< 3' # FIXME: relax when an 8.0 release stops passing quirks_mode
 end
 
 appraise 'am-8.1' do

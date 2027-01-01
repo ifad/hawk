@@ -68,6 +68,13 @@ module Hawk
       end
 
       ##
+      # Serializes as a plain Array: #map returns a Collection, and the JSON
+      # encoder of ActiveSupport 8.1 rejects Array subclasses from #as_json.
+      def as_json(*options)
+        to_a.as_json(*options)
+      end
+
+      ##
       # Maps the collection, preserving pagination metadata.
       #
       # @yield [element] each element in the collection

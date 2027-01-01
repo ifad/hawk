@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'active_support'
+require 'active_support/json'
 
 class Mosquito < Hawk::Model::Base
   url 'https://example.org/'
@@ -13,6 +15,19 @@ class Mosquito < Hawk::Model::Base
 end
 
 RSpec.describe 'collections and pagination' do
+  describe 'JSON encoding' do
+    let(:collection) { Hawk::Model::Collection.new([{ 'id' => 1 }], total_count: 1) }
+
+    it 'serializes as a plain Array' do
+      expect(collection.as_json).to be_an_instance_of(Array)
+      expect(ActiveSupport::JSON.encode(collection)).to eq('[{"id":1}]')
+    end
+
+    it 'serializes inside a Hash' do
+      expect(ActiveSupport::JSON.encode({ list: collection })).to eq('{"list":[{"id":1}]}')
+    end
+  end
+
   describe 'collection behaviour' do
     let(:collection_as_an_array) do
       [
